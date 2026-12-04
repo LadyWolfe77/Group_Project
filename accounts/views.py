@@ -7,6 +7,13 @@ def home(request):
 
 
 def intake(request):
-    form = ContactForm()
+    if request.method == "POST":
+        form = ContactForm(request.POST)
+
+        if form.is_valid():
+            return render(request, 'confirmation.html')
+
+    else:
+        form = ContactForm()
 
     return render(request, 'intake_form.html', {'form': form})

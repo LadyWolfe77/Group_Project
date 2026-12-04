@@ -24,5 +24,14 @@ class ContactForm(forms.Form):
             ("months", "Months"),
             ("years", "Years"),
         ],
-        label="Age unit"
+        label="Years or months"
     )
+    #Add question for appointment typed (routine or urgent)
+    visit_reason = forms.ChoiceField(
+    choices=[
+        ("routine", "Routine"),
+        ("urgent", "Urgent"),
+    ],
+    label="Reason for Visit"
+)
+    #<!--add conditional if statement for urgent choice-->#
