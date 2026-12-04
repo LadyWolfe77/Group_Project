@@ -1,24 +1,58 @@
-<!--This file is for building out the form-->
+
 {% load static %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <title>Create an Account</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Schedule an Appointment</title>
     <link rel="stylesheet" href="{% static 'css/styles.css' %}">
 </head>
+
 <body>
-    <h1>Create An Account to Get Started</h1>
 
-    <form method="post">
-        {% csrf_token %}
-        {{ form.as_p }}
+    <main class="intake-section">
 
-        <button type="submit">Continue</button>
-    </form>
+        <div class="intake-heading">
+            <!--<span class="eyebrow">VETERINARY CARE</span>-->
+            <h1>Schedule an Appointment</h1>
+            <p>
+                Tell us a little about yourself and your pet.
+                We'll help you take the next step toward their care.
+            </p>
+        </div>
 
-    <footer>
+        <div class="intake-card">
 
+            <form method="post">
+                {% csrf_token %}
+
+                {% if form.errors %}
+                    <div class="form-errors">
+                        Please review the information below and correct any errors.
+                    </div>
+                {% endif %}
+
+                {{ form.as_p }}
+
+                <button type="submit" class="intake-submit">
+                    Continue
+                </button>
+
+            </form>
+
+        </div>
+
+        <div class="intake-back">
+            <a href="{% url 'home' %}">← Back to Home</a>
+        </div>
+
+    </main>
+
+    <footer class="footer">
+        <h3>Veterinary Care</h3>
+        <p>Helping your pets live happy, healthy lives.</p>
     </footer>
+
 </body>
 </html>
-    
